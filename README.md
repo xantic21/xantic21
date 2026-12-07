@@ -16,6 +16,7 @@
 | <img src="assets/hacc.svg" width="52" alt="Gatevector icon: layered gate with a verification check"> **Gatevector** | Keep an eye on releases and portfolio health through a protected, read-only dashboard. <sub>Private control center</sub> |
 | <img src="assets/stride.svg" width="52" alt="Stride icon: letter S inside a segmented performance ring"> **Stride** | A native Garmin Forerunner 970 watchface that puts training context at a glance. <sub>Private watchface</sub> |
 | <img src="assets/training-lab.svg" width="52" alt="Endurhythm icon: performance curve over its training load"> **Endurhythm** | Explore personal running plans, observations and training guidance with clear source provenance. <sub>Private training cockpit</sub> |
+| <img src="assets/axenphase.svg" width="52" alt="Axenphase icon: axis letter A crossed by a phase wave around a central core"> **[Axenphase](https://github.com/xantic21/axenphase)** | Your personal intelligence platform. In development; no product version is available yet. <sub>Private platform in development · private repository</sub> |
 
 ## Open-source involvement
 
