@@ -9,14 +9,14 @@
 ## The product collection
 
 | Product | The experience |
-| --- | --- |
-| <img src="assets/coffee-lab.svg" width="52" alt="Cremaflux icon: espresso cup with extraction flow"> **Cremaflux** | Refine espresso and filter coffee with recipes, tasting notes and personal brewing insights. <sub>Private Android app</sub> |
-| <img src="assets/nfl-pulse.svg" width="52" alt="Yardphase icon: American football"> **Yardphase** | Follow game day, explore playoff scenarios and evaluate transparent football forecasts. <sub>Private Android app</sub> |
-| <img src="assets/henning-hub.svg" width="52" alt="Orbit icon: central core with an orbit"> **Orbit** | A calm home for personal workspaces, favorite apps, useful shortcuts and daily routines. <sub>Private Android app</sub> |
-| <img src="assets/hacc.svg" width="52" alt="Gatevector icon: layered gate with a verification check"> **Gatevector** | Keep an eye on releases and portfolio health through a protected, read-only dashboard. <sub>Private control center</sub> |
-| <img src="assets/stride.svg" width="52" alt="Stride icon: letter S inside a segmented performance ring"> **Stride** | A native Garmin Forerunner 970 watchface that puts training context at a glance. <sub>Private watchface</sub> |
-| <img src="assets/training-lab.svg" width="52" alt="Endurhythm icon: performance curve over its training load"> **Endurhythm** | Explore personal running plans, observations and training guidance with clear source provenance. <sub>Private training cockpit</sub> |
-| <img src="assets/axenphase.svg" width="52" alt="Axenphase icon: axis letter A crossed by a phase wave around a central core"> **[Axenphase](https://github.com/xantic21/axenphase)** | Your personal intelligence platform. In development; no product version is available yet. <sub>Private platform in development · private repository</sub> |
+| :---: | --- |
+| <img src="assets/coffee-lab.svg" width="52" alt="Cremaflux icon: espresso cup with extraction flow"><br>**Cremaflux** | Refine espresso and filter coffee with recipes, tasting notes and personal brewing insights.<br><sub>Private Android app</sub> |
+| <img src="assets/nfl-pulse.svg" width="52" alt="Yardphase icon: American football"><br>**Yardphase** | Follow game day, explore playoff scenarios and evaluate transparent football forecasts.<br><sub>Private Android app</sub> |
+| <img src="assets/henning-hub.svg" width="52" alt="Orbit icon: central core with an orbit"><br>**Orbit** | A calm home for personal workspaces, favorite apps, useful shortcuts and daily routines.<br><sub>Private Android app</sub> |
+| <img src="assets/hacc.svg" width="52" alt="Gatevector icon: layered gate with a verification check"><br>**Gatevector** | Keep an eye on releases and portfolio health through a protected, read-only dashboard.<br><sub>Private control center</sub> |
+| <img src="assets/stride.svg" width="52" alt="Stride icon: letter S inside a segmented performance ring"><br>**Stride** | A native Garmin Forerunner 970 watchface that puts training context at a glance.<br><sub>Private watchface</sub> |
+| <img src="assets/training-lab.svg" width="52" alt="Endurhythm icon: performance curve over its training load"><br>**Endurhythm** | Explore personal running plans, observations and training guidance with clear source provenance.<br><sub>Private training cockpit</sub> |
+| <img src="assets/axenphase.svg" width="52" alt="Axenphase icon: axis letter A crossed by a phase wave around a central core"><br>**Axenphase** | Your personal intelligence platform. In development; no product version is available yet.<br><sub>Private platform in development · private repository</sub> |
 
 ## Open-source involvement
 
