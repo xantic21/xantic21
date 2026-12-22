@@ -1,0 +1,8 @@
+{
+ "repository": "xantic21",
+ "qa": [],
+ "schedules": {
+  "safe-branch-cleanup.yml": 7
+ },
+ "run_profiles": {}
+}
