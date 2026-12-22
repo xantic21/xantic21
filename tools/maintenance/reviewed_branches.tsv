@@ -1,0 +1,8 @@
+# Reviewed one-time cleanup, 22.12.2026. Each line: tip SHA, tab, branch.
+# valid-until: 2027-01-17
+# tip is in the history of main
+51e963e5f89b90d2f290dc18089399edc548ea29	brand/axenphase-portfolio-20261207
+5bf61f6b8b8e90f7985ad5119ce7983f0e927a10	brand/icon-system-20261125
+3c093309901a2651c8a72c8debd9d3d16fd865f3	brand/orbit-o22-light-ring-20261128
+39457a678294a7b5dc8ad6a6c2a74784261032b5	brand/profile-readme-consistency-20261208
+e06be4036cfa6b78b1b5db1e9290d5e81d12050d	tools/t02-canonical-rollout
