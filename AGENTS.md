@@ -20,4 +20,4 @@ This is the public GitHub profile of xantic21. `README.md` is shown as the profi
 ## Portfolio and brand (xantform)
 
 - The brand files in `assets/` are copies of central masters; change them only there and copy the bytes. The README follows [docs/xantform/README_STANDARD.md](docs/xantform/README_STANDARD.md), its look [docs/xantform/DESIGN_SYSTEM.md](docs/xantform/DESIGN_SYSTEM.md).
-- `tools/portfolio` and `tools/maintenance` are byte-identical in all repositories of the portfolio; only `policy.json` and the branch lists differ. Change them in the central repository first.
+- The scripts and their tests in `tools/portfolio` and `tools/maintenance` are copies of central files. Change them in the central repository first. `policy.json`, the branch lists and `BRANCH_CLEANUP_POLICY.md` belong to this repository.

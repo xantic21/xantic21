@@ -6,7 +6,7 @@ This repository is one of seven in the **xantic21** portfolio. The goal is predi
 
 - Weekly **Dependabot** proposals for supported ecosystems; group small dependency updates and cap open PR volume. Dependency upgrades never automatically publish a package, tag, APK, Worker or Connect IQ binary.
 - Daily **Portfolio · CI Health** GitHub Actions job checks completed main-branch CI, missing/discontinued scheduled tasks, and **two consecutive failures**. A failing workflow does not initiate an unbounded retry loop; persistent blockers receive one deduplicated GitHub Issue if Issues are enabled. Recovery closes only on positive evidence, not on missing API data.
-- Manual Actions dispatch performs **read-only health audit + release readiness summary**, and no issue write.
+- Manual Actions dispatch performs a **read-only health audit** and no issue write. In a repository with releases it also writes the release readiness summary.
 - GitHub Actions and GitHub's notification preferences control notifications; no background ChatGPT session is required.
 
 ## B — resource efficiency
