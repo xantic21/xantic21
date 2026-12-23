@@ -4,7 +4,7 @@
 
 **Schedule:** Sunday 04:43 UTC (`43 4 * * 0`). A manually triggered `workflow_dispatch` is **audit-only**; a pull request triggers read-only policy tests. Only the scheduled `main` cleanup job has `contents: write`.
 
-**Report:** both modes also name the merged branches that the rule would take but their name protects (`KEPT by its name`). The rule never removes them; the reviewed list below can take them.
+**Report:** both modes also name the merged branches that stay, with the reason (`KEPT by its name`, the kept list, or a tag or protected branch on the same commit). The rule never removes them; the reviewed list below can take them. Not named are protected branches and branches that an open or a later pull request uses.
 
 **Conditions before deleting a branch:**
 - A closed pull request from **this same repository** was merged to `main` at least 14 full days earlier.
