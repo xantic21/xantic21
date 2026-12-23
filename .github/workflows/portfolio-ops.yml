@@ -1,10 +1,10 @@
-# GitHub-native operations. Only scheduled monitoring can write deduplicated blocker issues.
+# GitHub-native operations of the profile repository. It has no releases, so there is no release report.
+# Only scheduled monitoring can write deduplicated blocker issues.
 # Never signs, deploys, tags, publishes, merges or edits code.
-name: Portfolio · CI Health and Release Readiness
+name: Portfolio · CI Health
 on:
   schedule:
     - cron: '17 6 * * *' # Daily: sustained CI failures and missing scheduled jobs
-    - cron: '21 7 * * 0' # Sunday: read-only release preparation report
   workflow_dispatch: # Read-only; creates no issues and never publishes
   pull_request:
     paths:
@@ -15,8 +15,9 @@ permissions:
   actions: read
   issues: read
 concurrency:
-  group: portfolio-ops-${{ github.repository }}
-  cancel-in-progress: false
+  # One group per pull request: in a shared group a third waiting run would cancel the second one.
+  group: portfolio-ops-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   policy-tests:
     if: github.repository == 'xantic21/xantic21'
@@ -36,7 +37,7 @@ jobs:
 
   daily-health:
     needs: policy-tests
-    if: github.repository == 'xantic21/xantic21' && github.event_name == 'schedule' && github.event.schedule == '17 6 * * *'
+    if: github.repository == 'xantic21/xantic21' && github.event_name == 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -69,21 +70,3 @@ jobs:
           persist-credentials: false
       - name: Manual read-only health summary (never creates issues)
         run: python3 tools/portfolio/ops.py --mode health-audit
-
-  release-readiness:
-    needs: policy-tests
-    if: github.repository == 'xantic21/xantic21' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '21 7 * * 0'))
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
-    permissions:
-      contents: read
-      actions: read
-      issues: read
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Generate safe release checklist and signed-release blocker evidence (no deploy)
-        run: python3 tools/portfolio/ops.py --mode release
