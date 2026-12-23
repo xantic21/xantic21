@@ -34,6 +34,10 @@
 
 **Private by default.** Intentional data handling, controlled releases and evidence-based quality checks.
 
+## License
+
+No license is granted to reuse the texts, names and artwork of this profile. The hevy2garmin fork keeps the MIT License and attribution of its original project.
+
 ---
 
 <sub>The products above are private projects. This public profile presents their purpose without exposing source code or personal data. xantform design language: One UI-inspired, not affiliated with Samsung.</sub>
