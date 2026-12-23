@@ -7,7 +7,7 @@
 - **US English**, sentence-case headings, short declarative sentences. Describe what the product does for a person before how it is built.
 - **Only verified facts.** Features, release lines and status must match the actual code, tags and evidence. No invented badges, test results, stars, user numbers, ratings, performance figures or roadmap promises. Owner attestations are labeled as such; open evidence is labeled "not PASS".
 - **No filler.** Avoid generic AI phrasing ("seamless", "cutting-edge", "unlock", "elevate", "empower"), repeated claims, exclamation marks and emojis.
-- **Names.** Use the approved names (Cremaflux, Yardphase, Orbit, Gatevector, Stride, Endurhythm, hevy2garmin, xantform). A legacy name appears only with its new name on the same line ("Cremaflux (formerly Coffee Lab)", "published as Coffee Lab `android-v2.3.1`"). Technical identifiers — repository names, package and app IDs, tags, Workers, routes, workflow and secret names, file names — stay as they are and are written in code format.
+- **Names.** Use the approved names (Orbit, Gatevector, Cremaflux, Yardphase, Stride, Endurhythm, Axenphase, Velodose, hevy2garmin, xantform). Technical identifiers — repository names, package and app IDs, tags, Workers, routes, workflow and secret names, file names — stay as they are and are written in code format.
 - **Historical records stay as recorded:** dated, versioned, release, audit and evidence documents and verbatim archives are not rewritten.
 
 ## 2. Landing README modules (in this order)
@@ -16,7 +16,7 @@
 | --- | --- | --- | --- |
 | 1 | Hero | yes | `<p align="center"><img src="docs/brand/hero.svg" alt="<Name> — <tagline>" width="100%"></p>` as the first line |
 | 2 | Promise | yes | One bold sentence and one plain sentence for a non-technical reader |
-| 3 | Name note | while names are new | `<sub>` line: "<Name> is the new name of <old>. Repository, package ID, signing and release tags are unchanged." |
+| 3 | Name note | while a name is new | One `<sub>` line about the name; the public profile has none |
 | 4 | Release line | yes | One factual line: latest immutable release (linked tag) · platform · visibility; a short design note ("One UI-inspired") is optional |
 | 5 | The experience | yes | A two-column table of benefits plus a short feature list that exists in the current release |
 | 6 | Design | yes | Tonal light and tonal dark icons (`docs/brand/icon.svg`, `icon-dark.svg`, width 76), the palette, the design-system link and where native assets are staged |
@@ -27,6 +27,8 @@
 | 11 | Footer | yes | `---` then `<sub>Part of the xantform … portfolio. …</sub>` |
 
 Architecture, installation and development details live in linked documents (for example `docs/README.md`, `INSTALL.md`, the archived technical README) rather than on the landing page.
+
+The **profile repository** has its own short order instead: header, the nine product cards, open source with the upstream attribution, principles, license, footer. Header and cards are pictures in light and dark from the same masters. All products have the same card size and weight, and every picture carries its full text as alternative text.
 
 ## 3. Images and accessibility
 
@@ -49,8 +51,8 @@ Architecture, installation and development details live in linked documents (for
 
 | Code | Check |
 | --- | --- |
-| N | Approved names in current-facing documents; legacy names only next to the new name |
-| S | Landing README modules 1, 6, 8, 9, 10, 11 and the product name |
+| N | Approved names in current-facing documents |
+| S | Landing README modules 1, 6, 8, 9, 10, 11 and the product name; profile: header and every product card in both modes |
 | L | Every relative link and image resolves |
 | D | Required governance files exist; `CLAUDE.md` points to `AGENTS.md` |
 | P | Quoted palette values exist in the registry |

@@ -1,38 +1,28 @@
 <p align="center">
-  <img src="assets/profile-header.svg" width="100%" alt="xantform — personal products, one design language">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-header-dark.svg"><img src="assets/profile-header.svg" width="815" alt="xantform. Personal products. One design language."></picture>
 </p>
 
-<p align="center"><strong>Thoughtfully designed software for everyday life.</strong></p>
-<p align="center">Personal products for coffee, football, training and a more connected digital experience.</p>
-<p align="center"><sub><strong>xantform</strong> is the name of this product family. New product names since November 2026: Cremaflux (formerly Coffee Lab), Yardphase (NFL Pulse), Orbit (Henning Hub), Gatevector (HACC) and Endurhythm (Training Lab). Stride and hevy2garmin keep their names.</sub></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/orbit-dark.svg"><img src="assets/cards/orbit.svg" width="272" alt="Orbit: A calm home for apps, shortcuts and daily routines. Private Android app."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/gatevector-dark.svg"><img src="assets/cards/gatevector.svg" width="272" alt="Gatevector: Releases and portfolio health in one read-only view. Private web app."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/cremaflux-dark.svg"><img src="assets/cards/cremaflux.svg" width="272" alt="Cremaflux: Espresso and filter recipes, refined with every cup. Private Android app."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/yardphase-dark.svg"><img src="assets/cards/yardphase.svg" width="272" alt="Yardphase: Game days, playoff scenarios and football forecasts. Private Android app."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/stride-dark.svg"><img src="assets/cards/stride.svg" width="272" alt="Stride: A watch face that puts your training context at a glance. Private Garmin watch face."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/endurhythm-dark.svg"><img src="assets/cards/endurhythm.svg" width="272" alt="Endurhythm: Running plans, observations and guidance in context. Private web app."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/axenphase-dark.svg"><img src="assets/cards/axenphase.svg" width="272" alt="Axenphase: Training, health, planning and automation in one place. Private web platform."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/velodose-dark.svg"><img src="assets/cards/velodose.svg" width="272" alt="Velodose: Measured cycling that leaves room for running. Private web app."></picture>
+  <a href="https://github.com/xantic21/hevy2garmin"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/hevy2garmin-dark.svg"><img src="assets/cards/hevy2garmin.svg" width="272" alt="hevy2garmin: Hevy strength workouts, synced to Garmin Connect. Public open-source fork."></picture></a>
+</p>
 
-## The product collection
-
-| Product | The experience |
-| :---: | --- |
-| <img src="assets/coffee-lab.svg" width="52" alt="Cremaflux icon: espresso cup with extraction flow"><br>**Cremaflux** | Refine espresso and filter coffee with recipes, tasting notes and personal brewing insights.<br><sub>Private Android app</sub> |
-| <img src="assets/nfl-pulse.svg" width="52" alt="Yardphase icon: American football"><br>**Yardphase** | Follow game day, explore playoff scenarios and evaluate transparent football forecasts.<br><sub>Private Android app</sub> |
-| <img src="assets/henning-hub.svg" width="52" alt="Orbit icon: central core with an orbit"><br>**Orbit** | A calm home for personal workspaces, favorite apps, useful shortcuts and daily routines.<br><sub>Private Android app</sub> |
-| <img src="assets/hacc.svg" width="52" alt="Gatevector icon: layered gate with a verification check"><br>**Gatevector** | Keep an eye on releases and portfolio health through a protected, read-only dashboard.<br><sub>Private control center</sub> |
-| <img src="assets/stride.svg" width="52" alt="Stride icon: letter S inside a segmented performance ring"><br>**Stride** | A native Garmin Forerunner 970 watchface that puts training context at a glance.<br><sub>Private watchface</sub> |
-| <img src="assets/training-lab.svg" width="52" alt="Endurhythm icon: performance curve over its training load"><br>**Endurhythm** | Explore personal running plans, observations and training guidance with clear source provenance.<br><sub>Private training cockpit</sub> |
-| <img src="assets/axenphase.svg" width="52" alt="Axenphase icon: axis letter A crossed by a phase wave around a central core"><br>**Axenphase** | Your personal intelligence platform. In development; no product version is available yet.<br><sub>Private platform in development · private repository</sub> |
-
-## Open-source involvement
-
-<img src="assets/hevy2garmin.svg" width="52" alt="hevy2garmin portfolio icon: dumbbell with a synchronization arrow" align="left">
+## Open source
 
 **[hevy2garmin](https://github.com/xantic21/hevy2garmin)** — my public fork of the [original project by drkostas](https://github.com/drkostas/hevy2garmin), connecting Hevy strength training with Garmin Connect. Original upstream authorship and license remain authoritative.
 
-<br clear="left">
+## Principles
 
-## Design principles
-
-**Simple by design.** Clear navigation, calm surfaces and useful information instead of clutter.
-
-**Personal by purpose.** Software shaped around real routines rather than technical complexity.
-
-**Private by default.** Intentional data handling, controlled releases and evidence-based quality checks.
+**Simple by design.** Calm surfaces, useful information.<br>
+**Personal by purpose.** Shaped around real routines.<br>
+**Private by default.** Careful data handling, tested quality.
 
 ## License
 
@@ -40,4 +30,4 @@ No license is granted to reuse the texts, names and artwork of this profile. The
 
 ---
 
-<sub>The products above are private projects. This public profile presents their purpose without exposing source code or personal data. xantform design language: One UI-inspired, not affiliated with Samsung.</sub>
+All products except hevy2garmin are private projects. One UI-inspired design, not affiliated with Samsung.
