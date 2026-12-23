@@ -1,4 +1,4 @@
-# Independent repository-local cleanup. HACC audit workflows remain read-only.
+# Repository-local cleanup, and the only weekly branch report: it also names merged branches that it keeps.
 # Full 14-day minimum, conservative allowlist, SHA lease, max 25 deletions/run, plus one reviewed list.
 name: Portfolio · Safe merged-branch cleanup (14 days)
 on:
@@ -16,8 +16,8 @@ permissions:
   contents: read
   pull-requests: read
 concurrency:
-  group: portfolio-safe-branch-cleanup-${{ github.repository }}
-  cancel-in-progress: false
+  group: portfolio-safe-branch-cleanup-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   policy-tests:
     if: github.repository == 'xantic21/xantic21'

@@ -1,16 +1,24 @@
-# GitHub-only branch retention: 14-day minimum · 24 November 2026
+# Safe merged-branch cleanup · GitHub-only operational policy
 
-**Owner-authorized.** This is a repository-local GitHub Actions job, not an automation in ChatGPT, Claude, Cloudflare or HACC. The 14-day period is a **minimum**, and deletion is attempted only at the next weekly run.
+**Authorized by the repository owner on 24 November 2026.** This is an independent repository-local GitHub Actions process, not an HACC capability, not a ChatGPT automation, and not a release workflow.
 
-**Schedule:** Sunday 04:43 UTC (`43 4 * * 0`). A manually triggered `workflow_dispatch` is **audit-only**; a pull request triggers read-only policy tests. Only the scheduled `main` cleanup job has `contents: write`.
+## Schedule and modes
 
-**Conditions before deleting a branch:**
-- A closed pull request from **this same repository** was merged to `main` at least 14 full days earlier.
-- The **most recent PR using that branch** is the qualifying merge; no open PR comes from the branch or goes into it, also not in the parent repository of a fork, and its current SHA exactly matches the merged PR head SHA.
-- Only the work prefixes `feat/`, `fix/`, `chore/`, `docs/`, `dependabot/`, `ci/`, `build/`, `brand/`, `deps/`, `test/`, `tools/` and `governance/`; sensitive names with release, signing, approval, evidence, certification, audit, rollback, integration, backup, publishing, HACC, device, production, promotion, tags, records, or handover are denied.
-- Default `main`, protected branches and branch tips matching any remote release tag or protected/retained ref SHA are excluded.
-- Immediately before deletion, the job rechecks pull requests and the remote branch tip. It uses an atomic `--force-with-lease` Git push with the **expected exact SHA**, never an unguarded deletion or forced retry.
-- No more than **25** verified deletions per repository per weekly execution under this rule (five until 22 December 2026). Missing or contradictory information prevents deletion.
+- **Weekly cleanup:** Sundays at **04:43 UTC**. The 14 days are a strict **minimum**, not an exact deletion deadline: eligible branches may be removed at the **next Sunday run**.
+- **Manual `workflow_dispatch`:** read-only report only; **never** deletes refs.
+- **Report:** both modes also name every merged branch that the rule would take but its name protects (`KEPT by its name`). It is never removed by the rule; the reviewed list below can take it. This replaces the older weekly audit `hacc-maintenance.yml`: a test shows that every branch which that workflow listed is named here.
+- **Pull request:** network-free tests with negative controls, no write token.
+- **Limit:** at most **25** deletions per repository per scheduled run under the regular rule (five until 22 December 2026); failed, unavailable, ambiguous or changed metadata **must not** trigger a bypass.
+
+## Eligibility (all required)
+
+1. Branch in the current repository, not the default branch and not protected.
+2. Only the work prefixes `feat/`, `fix/`, `chore/`, `docs/`, `dependabot/`, `ci/`, `build/`, `brand/`, `deps/`, `test/`, `tools/` and `governance/` are eligible. Sensitive names containing release/signing, approval, evidence, certification, candidate, audit, rollback, integration, backup, publication, HACC, device, production, promotion, tags, records or handover are excluded.
+3. A PR from the **same repository** was **merged into `main`**, at least 14 full 24-hour days ago.
+4. No open PR comes from that branch or goes into it, also not in the parent repository of a fork, and no later PR has reused it without completing a qualifying merge.
+5. Branch tip matches exactly the qualifying PR's head SHA. Matching commit SHAs on protected/retained branches or tags exclude the candidate.
+6. A live re-read of PRs and the remote ref must still match immediately before deletion.
+7. The final Git operation is an atomic `git push --force-with-lease=refs/heads/BRANCH:SHA origin :refs/heads/BRANCH`. A moved ref is rejected, and the workflow never retries without a lease.
 
 ## Reviewed one-time list and kept list
 
@@ -20,12 +28,10 @@
 
 A deleted branch can be restored from its pull request page, or with its SHA from the list.
 
-## Repository-specific safeguards
+## Scope and permissions
 
-The public profile README and icon assets are unchanged. The default main ruleset remains active; the workflow targets only obsolete fully merged low-risk documentation branches, never the profile content itself.
+**Owner extension, 24 November 2026:** The identical 14-day workflow is also installed, by separately authorized PRs, in `xantic21/stride`, `xantic21/garmin-chatgpt-cockpit` (Training Lab / ChatGPT Laufcockpit), `xantic21/hevy2garmin` and the public `xantic21/xantic21` profile. All **seven** repositories now have their own independent scheduled job. In each repo, only the **scheduled** cleanup job receives `contents: write`; policy tests and manual audit are read-only. The older read-only audit `hacc-maintenance.yml` is retired in Gatevector since 30 November 2026 and in Cremaflux and Yardphase by the owner order of 23 December 2026. No personal access token, GitHub Pro, paid runner, Claude/ChatGPT session, HACC write privilege, external service or new secrets are required.
 
-## Operational boundaries
+The cleanup does not alter release branches, application source, signing, tags, releases, Cloudflare or repository visibility.
 
-The script and unit tests live at `tools/maintenance/`; the workflow lives at `.github/workflows/safe-branch-cleanup.yml`. If the GitHub Actions token cannot delete branches under GitHub's own repository rules, the workflow must fail closed; do not broaden secrets, change repository visibility or bypass rulesets. No tags, releases, application code, private data, deployed Workers or signing keys are modified. No GitHub Pro subscription or paid service is needed.
-
-The three preexisting deployments in Coffee Lab, NFL Pulse and Henning Hub continue to use the same 14-day and SHA lease rules. HACC itself remains fully read-only.
+If the weekly run fails due to repository workflow/token policy, the branch is **retained**; inspect Actions logs rather than disabling safety checks.
