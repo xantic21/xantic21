@@ -6,10 +6,7 @@ on:
   schedule:
     - cron: '17 6 * * *' # Daily: sustained CI failures and missing scheduled jobs
   workflow_dispatch: # Read-only; creates no issues and never publishes
-  pull_request:
-    paths:
-      - 'tools/portfolio/**'
-      - '.github/workflows/portfolio-ops.yml'
+  pull_request: # Every pull request, so that `profile-check` can be a required check of the main ruleset
 permissions:
   contents: read
   actions: read
@@ -19,7 +16,7 @@ concurrency:
   group: portfolio-ops-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  policy-tests:
+  profile-check: # its own name: the cleanup workflow has a job `policy-tests`, and a ruleset tells checks apart by name only
     if: github.repository == 'xantic21/xantic21'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
@@ -34,9 +31,35 @@ jobs:
           set -euo pipefail
           python3 -m py_compile tools/portfolio/ops.py
           python3 -m unittest discover -s tools/portfolio -p 'test_*.py' -v
+      - name: Verify the profile page (network-free) – every local link and picture exists, every SVG is well-formed
+        if: github.event_name != 'schedule' # a broken link must not stop the daily monitoring
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, sys, urllib.parse, xml.etree.ElementTree as ET
+          root = pathlib.Path().resolve()
+          bad = [] if pathlib.Path('README.md').is_file() and pathlib.Path('README.md').read_text(encoding='utf-8').strip() else ['README.md is missing or empty']
+          for page in [*pathlib.Path('.').glob('*.md'), *pathlib.Path('docs').rglob('*.md')]:
+              text = re.sub(r'(?ms)^```.*?^```|`[^`\n]*`', '', page.read_text(encoding='utf-8'))  # without code samples
+              links = re.findall(r'\]\(([^)\s]+)', text) + re.findall(r'\bhref="([^"]+)"', text)
+              pictures = re.findall(r'!\[[^\]]*\]\(([^)\s]+)', text) + re.findall(r'\bsrc="([^"]+)"', text)
+              for srcset in re.findall(r'\bsrcset="([^"]+)"', text):  # "a.svg 1x, b.svg 2x": the path is the first word of each entry
+                  pictures += [entry.split()[0] for entry in srcset.split(',') if entry.strip()]
+              for link in sorted({*links, *pictures}):
+                  target = urllib.parse.unquote(re.split('[?#]', link)[0])
+                  if not target or re.match(r'[a-z]+:|//', target): continue
+                  path = ((root if target[0] == '/' else page.parent) / target.lstrip('/')).resolve()
+                  if not path.exists() and (link in pictures or path.is_relative_to(root)):  # a link "../../issues" is a page of GitHub
+                      bad.append(f'{page}: {link} does not exist')
+          for svg in pathlib.Path('assets').rglob('*.svg'):
+              try: ET.parse(svg)
+              except ET.ParseError as error: bad.append(f'{svg}: {error}')
+          print('\n'.join(bad) or 'profile page: links, pictures and SVG files are in order')
+          sys.exit(bool(bad))
+          PY
 
   daily-health:
-    needs: policy-tests
+    needs: profile-check
     if: github.repository == 'xantic21/xantic21' && github.event_name == 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -54,7 +77,7 @@ jobs:
         run: python3 tools/portfolio/ops.py --mode health
 
   manual-health:
-    needs: policy-tests
+    needs: profile-check
     if: github.repository == 'xantic21/xantic21' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
