@@ -41,14 +41,15 @@ jobs:
           bad = [] if pathlib.Path('README.md').is_file() and pathlib.Path('README.md').read_text(encoding='utf-8').strip() else ['README.md is missing or empty']
           for page in [*pathlib.Path('.').glob('*.md'), *pathlib.Path('docs').rglob('*.md')]:
               text = re.sub(r'(?ms)^```.*?^```|`[^`\n]*`', '', page.read_text(encoding='utf-8'))  # without code samples
-              links = re.findall(r'\]\(([^)\s]+)', text) + re.findall(r'\b(?:src|href)="([^"]+)"', text)
+              links = re.findall(r'\]\(([^)\s]+)', text) + re.findall(r'\bhref="([^"]+)"', text)
+              pictures = re.findall(r'!\[[^\]]*\]\(([^)\s]+)', text) + re.findall(r'\bsrc="([^"]+)"', text)
               for srcset in re.findall(r'\bsrcset="([^"]+)"', text):  # "a.svg 1x, b.svg 2x": the path is the first word of each entry
-                  links += [entry.split()[0] for entry in srcset.split(',') if entry.strip()]
-              for link in links:
+                  pictures += [entry.split()[0] for entry in srcset.split(',') if entry.strip()]
+              for link in sorted({*links, *pictures}):
                   target = urllib.parse.unquote(re.split('[?#]', link)[0])
                   if not target or re.match(r'[a-z]+:|//', target): continue
                   path = ((root if target[0] == '/' else page.parent) / target.lstrip('/')).resolve()
-                  if path.is_relative_to(root) and not path.exists():  # "../../issues" is a page of GitHub, not a file
+                  if not path.exists() and (link in pictures or path.is_relative_to(root)):  # a link "../../issues" is a page of GitHub
                       bad.append(f'{page}: {link} does not exist')
           for svg in pathlib.Path('assets').rglob('*.svg'):
               try: ET.parse(svg)
