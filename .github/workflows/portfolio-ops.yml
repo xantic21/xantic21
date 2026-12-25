@@ -39,7 +39,9 @@ jobs:
           bad = []
           for page in [*pathlib.Path('.').glob('*.md'), *pathlib.Path('docs').rglob('*.md')]:
               text = re.sub(r'(?ms)^```.*?^```|`[^`\n]*`', '', page.read_text(encoding='utf-8'))  # without code samples
-              links = re.findall(r'\]\(([^)\s]+)', text) + [u for s in re.findall(r'(?:src|srcset|href)="([^"]+)"', text) for u in s.split()]
+              links = re.findall(r'\]\(([^)\s]+)', text) + re.findall(r'\b(?:src|href)="([^"]+)"', text)
+              for srcset in re.findall(r'\bsrcset="([^"]+)"', text):  # "a.svg 1x, b.svg 2x": the path is the first word of each entry
+                  links += [entry.split()[0] for entry in srcset.split(',') if entry.strip()]
               for link in links:
                   target = link.split('#')[0]
                   if target and not re.match(r'[a-z]+:', target) and not (page.parent / target).exists():
